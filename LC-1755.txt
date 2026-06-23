@@ -1,0 +1,55 @@
+class Solution {
+public:
+    void gen(vector<int>& nums, int l, int r,
+             vector<long long>& sums) {
+
+        int m = r - l;
+        int sz = 1 << m;
+
+        sums.reserve(sz);
+
+        for (int mask = 0; mask < sz; mask++) {
+            long long s = 0;
+
+            for (int i = 0; i < m; i++) {
+                if (mask & (1 << i))
+                    s += nums[l + i];
+            }
+
+            sums.push_back(s);
+        }
+    }
+
+    int minAbsDifference(vector<int>& nums, int goal) {
+        int n = nums.size();
+        int mid = n / 2;
+
+        vector<long long> A, B;
+
+        gen(nums, 0, mid, A);
+        gen(nums, mid, n, B);
+
+        sort(B.begin(), B.end());
+
+        long long ans = LLONG_MAX;
+
+        for (long long a : A) {
+            long long target = goal - a;
+
+            auto it = lower_bound(
+                B.begin(), B.end(), target);
+
+            if (it != B.end())
+                ans = min(ans,
+                          llabs(a + *it - goal));
+
+            if (it != B.begin()) {
+                --it;
+                ans = min(ans,
+                          llabs(a + *it - goal));
+            }
+        }
+
+        return (int)ans;
+    }
+};

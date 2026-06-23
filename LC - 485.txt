@@ -1,0 +1,25 @@
+class Solution {
+public:
+    // approach 1:
+    // saare heaters ka 1 house se minimum distance nikalo 
+    // saare houses ka 1 heater se minimum distance nikalo
+    // saare minimum ka max lelo and whi ans hoga
+
+    // Approach 2 :
+    // saare heaters ko sort karo and ek ek krke houses pe check kro ki kon and maximum distance nikalo
+    int findRadius(vector<int>& houses, vector<int>& heaters) {
+        sort(heaters.begin(),heaters.end());
+        int maxi=0;
+        for(int i=0;i<houses.size();i++){
+            auto lb= lower_bound(heaters.begin(),heaters.end(),houses[i]);
+            int right = INT_MAX;
+            int left = INT_MAX;
+            if(lb!= heaters.end()) right = *lb-houses[i];
+            if(lb!=heaters.begin()) left = houses[i]-*prev(lb);
+            maxi= max(maxi,min(left,right)) ;
+        }
+        return maxi;
+        
+    }
+};
+

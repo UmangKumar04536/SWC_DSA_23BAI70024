@@ -1,0 +1,65 @@
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+const int MX = 1e6;
+
+int freq[MX + 1];
+int dcnt[MX + 1];
+int mu[MX + 1];
+bool vis[MX + 1];
+vector<int> primes;
+
+void mobius() {
+    mu[1] = 1;
+
+    for (int i = 2; i <= MX; i++) {
+        if (!vis[i]) {
+            primes.push_back(i);
+            mu[i] = -1;
+        }
+
+        for (int p : primes) {
+            if (1LL * i * p > MX) break;
+
+            vis[i * p] = true;
+
+            if (i % p == 0) {
+                mu[i * p] = 0;
+                break;
+            } else {
+                mu[i * p] = -mu[i];
+            }
+        }
+    }
+}
+
+int main() {
+
+    int n;
+    cin >> n;
+
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        freq[x]++;
+    }
+
+    mobius();
+
+    for (int d = 1; d <= MX; d++) {
+        for (int j = d; j <= MX; j += d) {
+            dcnt[d] += freq[j];
+        }
+    }
+
+    ll ans = 0;
+
+    for (int d = 1; d <= MX; d++) {
+        ll k = dcnt[d];
+        ans += 1LL * mu[d] * (k * (k - 1) / 2);
+    }
+
+    cout << ans << "\n";
+    return 0;
+}

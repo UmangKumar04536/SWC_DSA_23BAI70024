@@ -1,0 +1,35 @@
+class Solution {
+public:
+    bool possible(vector<int>& arr, int k, double mid) {
+        int used = 0;
+
+        for (int i = 1; i < arr.size(); i++) {
+            double gap = arr[i] - arr[i - 1];
+
+            used += (int)ceil(gap / mid) - 1;
+
+            if (used > k)
+                return false;
+        }
+        return true;
+    }
+
+    double minMaxDist(vector<int>& arr, int k) {
+        double lo = 0, hi = 0;
+
+        for (int i = 1; i < arr.size(); i++) {
+            hi = max(hi, (double)(arr[i] - arr[i - 1]));
+        }
+
+        while (hi - lo > 1e-6) {
+            double mid = lo + (hi - lo) / 2.0;
+
+            if (possible(arr, k, mid))
+                hi = mid;
+            else
+                lo = mid;
+        }
+
+        return hi;
+    }
+};

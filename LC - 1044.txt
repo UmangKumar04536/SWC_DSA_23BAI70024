@@ -1,0 +1,63 @@
+class Solution {
+public:
+    string longestDupSubstring(string s) {
+        int n = s.size();
+
+        long long mod = 1000000007;
+        long long base = 31;
+
+        vector<long long> power(n + 1, 1);
+        vector<long long> hash(n + 1, 0);
+
+        for (int i = 0; i < n; i++) {
+            power[i + 1] = (power[i] * base) % mod;
+            hash[i + 1] = (hash[i] * base + (s[i] - 'a' + 1)) % mod;
+        }
+
+        auto getHash = [&](int l, int r) {
+            return (hash[r + 1] -
+                    hash[l] * power[r - l + 1] % mod +
+                    mod) % mod;
+        };
+
+        auto check = [&](int len) {
+            unordered_map<long long, vector<int>> mp;
+
+            for (int i = 0; i + len - 1 < n; i++) {
+                long long h = getHash(i, i + len - 1);
+
+                if (mp.count(h)) {
+                    for (int start : mp[h]) {
+                        if (s.compare(start, len, s, i, len) == 0) {
+                            return i;
+                        }
+                    }
+                }
+
+                mp[h].push_back(i);
+            }
+
+            return -1;
+        };
+
+        int left = 1, right = n - 1;
+        int startIdx = -1;
+        int bestLen = 0;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+
+            int pos = check(mid);
+
+            if (pos != -1) {
+                bestLen = mid;
+                startIdx = pos;
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+
+        return startIdx == -1 ? "" : s.substr(startIdx, bestLen);
+    }
+};

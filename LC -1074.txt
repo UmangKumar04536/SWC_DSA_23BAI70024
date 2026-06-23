@@ -1,0 +1,37 @@
+class Solution {
+public:
+    int numSubmatrixSumTarget(vector<vector<int>>& matrix, int target) {
+        int m = matrix.size();
+        int n = matrix[0].size();
+
+        int ans = 0;
+
+        for (int left = 0; left < n; left++) {
+            vector<int> rowSum(m, 0);
+
+            for (int right = left; right < n; right++) {
+
+                for (int r = 0; r < m; r++) {
+                    rowSum[r] += matrix[r][right];
+                }
+
+                unordered_map<int, int> mp;
+                mp[0] = 1;
+
+                int prefix = 0;
+
+                for (int r = 0; r < m; r++) {
+                    prefix += rowSum[r];
+
+                    if (mp.count(prefix - target)) {
+                        ans += mp[prefix - target];
+                    }
+
+                    mp[prefix]++;
+                }
+            }
+        }
+
+        return ans;
+    }
+};

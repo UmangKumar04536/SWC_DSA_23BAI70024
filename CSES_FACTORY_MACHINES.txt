@@ -1,0 +1,41 @@
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+int main() {
+
+    int n;
+    ll t;
+    cin >> n >> t;
+
+    vector<ll> a(n);
+    for (ll &x : a)
+        cin >> x;
+
+    ll lo = 1, hi = 1e18;
+    ll ans = hi;
+
+    while (lo <= hi) {
+        ll mid = lo + (hi - lo) / 2;
+
+        long long products = 0;
+
+        for (ll x : a) {
+            products += mid / x;
+
+            // Prevent overflow and stop early
+            if (products >= t)
+                break;
+        }
+
+        if (products >= t) {
+            ans = mid;
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
+        }
+    }
+
+    cout << ans << "\n";
+    return 0;
+}

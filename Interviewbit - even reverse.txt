@@ -1,0 +1,57 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode(int x) : val(x), next(NULL) {}
+ * };
+ */
+ListNode* reverseList(ListNode* head) {
+    ListNode* prev = NULL;
+    
+    while (head) {
+        ListNode* nxt = head->next;
+        head->next = prev;
+        prev = head;
+        head = nxt;
+    }
+    
+    return prev;
+}
+
+ 
+ListNode* Solution::solve(ListNode* A) {
+     if (!A || !A->next) return A;
+
+    ListNode* odd = A;
+    ListNode* evenHead = A->next;
+    ListNode* even = evenHead;
+
+    while (even && even->next) {
+        odd->next = even->next;
+        odd = odd->next;
+
+        even->next = odd->next;
+        even = even->next;
+    }
+
+    odd->next = NULL;
+
+    evenHead = reverseList(evenHead);
+
+    odd = A;
+    even = evenHead;
+
+    while (odd && even) {
+        ListNode* oddNext = odd->next;
+        ListNode* evenNext = even->next;
+
+        odd->next = even;
+        even->next = oddNext;
+
+        odd = oddNext;
+        even = evenNext;
+    }
+
+    return A;
+}

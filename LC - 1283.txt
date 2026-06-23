@@ -1,0 +1,28 @@
+#include <cmath>
+class Solution {
+public:
+    bool sum(vector<int>& nums,int mid,int th){
+        int total =0;
+        for (int k = 0; k < nums.size(); k++) {
+                total += ceil((double)nums[k] / mid);
+            }
+        return th >= total; 
+    }
+    int smallestDivisor(vector<int>& nums, int th) {
+        int ans = 0;
+        // int n = nums.size();
+        int i = 1;
+        int j = *max_element(nums.begin(),nums.end());
+        int mid = 0;
+        while (i <= j) {
+            mid = (i + j) / 2;
+                if (sum(nums,mid,th)) {
+                    ans = mid;
+                    j = mid - 1;
+                } else {
+                    i = mid + 1;
+                }
+        }
+        return ans;
+    }
+};

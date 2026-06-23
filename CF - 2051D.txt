@@ -1,0 +1,50 @@
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+void solve() {
+    int n;
+    ll x, y;
+    cin >> n >> x >> y;
+
+    vector<ll> a(n);
+    ll S = 0;
+
+    for (ll &x : a) {
+        cin >> x;
+        S += x;
+    }
+
+    sort(a.begin(), a.end());
+
+    ll L = S - y;
+    ll R = S - x;
+
+    ll ans = 0;
+
+    for (int i = 0; i < n; i++) {
+        ll lo = L - a[i];
+        ll hi = R - a[i];
+
+        auto it1 = lower_bound(a.begin() + i + 1,
+                               a.end(), lo);
+
+        auto it2 = upper_bound(a.begin() + i + 1,
+                               a.end(), hi);
+
+        ans += it2 - it1;
+    }
+
+    cout << ans << "\n";
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+
+    while (t--)
+        solve();
+}

@@ -1,0 +1,59 @@
+class Solution {
+public:
+    vector<int> findSubstring(string s, vector<string>& words) {
+        vector<int> ans;
+
+        int n = s.size();
+        int cnt = words.size();
+        int len = words[0].size();
+        int totalLen = cnt * len;
+
+        unordered_map<string, int> target;
+
+        for (auto &word : words) {
+            target[word]++;
+        }
+
+        for (int offset = 0; offset < len; offset++) {
+
+            int left = offset;
+            int right = offset;
+
+            unordered_map<string, int> window;
+            int matched = 0;
+
+            while (right + len <= n) {
+                string word = s.substr(right, len);
+                right += len;
+
+                if (!target.count(word)) {
+                    window.clear();
+                    matched = 0;
+                    left = right;
+                    continue;
+                }
+
+                window[word]++;
+                matched++;
+
+                while (window[word] > target[word]) {
+                    string leftWord = s.substr(left, len);
+                    window[leftWord]--;
+                    matched--;
+                    left += len;
+                }
+
+                if (matched == cnt) {
+                    ans.push_back(left);
+
+                    string leftWord = s.substr(left, len);
+                    window[leftWord]--;
+                    matched--;
+                    left += len;
+                }
+            }
+        }
+
+        return ans;
+    }
+};

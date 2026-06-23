@@ -1,0 +1,144 @@
+// Header Files and Namespace //
+// #include<bits/stdc++.h>
+#include<iostream>
+#include<vector>
+#include<algorithm>
+#include<cmath>
+using namespace std;
+
+//--------------------------------------------------------------------------------------------------------------------------------------
+// MACROS //
+#define ll long long int
+#define ull long long
+#define ld long double
+
+#define pl pair<ll,ll>
+// #define pq priority_queue<pl>
+
+#define vi vector<int>
+#define vl vector<ll>
+#define vd vector<ld>
+#define vp vector<pl>
+#define vvl vector< vector<ll> >
+
+#define pb push_back
+#define mp make_pair
+
+#define lb lower_bound
+#define ub upper_bound
+
+#define f(i,s,e) for(ll i=s;i<e;i++)
+#define ff(i,s,e) for(ll i=s;i>e;i--)
+#define full(v) v.begin(),v.end()
+
+#define YES {cout<<"YES"<<endl;return;}
+#define NO {cout<<"NO"<<endl;return;}
+#define TRUE {cout<<"TRUE"<<endl;return;}
+#define FALSE {cout<<"FALSE"<<endl;return;}
+
+#define MOD 1e9+7
+#define MOD2 998244353
+#define MAX LLONG_MAX
+#define MIN LLONG_MIN
+#define endl "\n"
+#define pi 3.141592653589793238462
+#define F first
+#define S second
+
+
+#define mx(v)  *max_element(full(v))
+#define mn(v)  *min_element(full(v)) 
+
+#define rev(v) reverse(full(v))
+
+#define input(v,n) for(ll i=0;i<n;i++){cin>>v[i];}
+#define output(v,n) for(ll i=0;i<n;i++){cout<<v[i]<<" ";} cout<<endl;
+
+//--------------------------------------------------------------------------------------------------------------------------------------  
+// Modular Arithmetic //
+ll mod_pow(ll x, ll y, ll m=MOD){
+    ll ans = 1;
+    x %= m; 
+    while(y>0){ 
+        if(y%2!=0) ans=(ans*x) % m; 
+        y>>=1; 
+        x=(x*x) % m;
+    }
+    return ans;
+}
+ll mod_add(ll a, ll b, ll m=MOD) {a = a % m; b = b % m; return (((a + b) % m) + m) % m;}
+ll mod_mul(ll a, ll b, ll m=MOD) {a = a % m; b = b % m; return (((a * b) % m) + m) % m;}
+ll mod_sub(ll a, ll b, ll m=MOD) {a = a % m; b = b % m; return (((a - b) % m) + m) % m;}
+//mod_div we need a/b = a*b^-1 = a * multiplicative_inverse_of_b
+//multiplicative_inverse_of_b = b^(m-2) % m (fermat's little theorem)
+ll mod_div(ll a, ll b, ll m=MOD) {a = a % m; return (((a * mod_pow(b, m-2,m)) % m) + m) % m;}
+
+//--------------------------------------------------------------------------------------------------------------------------------------  
+// Math function's //
+
+ll modInverse(ll n, ll m=MOD){       // using fermats little thm. [p needs to be prime which is mostly the case as mod value generally is 1e9+7]
+    return mod_pow(n, m - 2, m);
+}
+
+vl fac;
+void factorial(ll n, ll m=MOD){
+		fac.resize(n+1);
+		fac[0] = 1;
+		for (int i = 1; i <= n; i++)
+				fac[i] = (fac[i - 1] * i) % m;
+}
+ll nCr(ll n, ll r, ll m=MOD){     // faster calculation..
+    if (n < r || n < 0 || r < 0)
+        return 0;
+    
+    if (r == 0)
+        return 1;
+    
+    // vl fac(n+1,0);
+    // fac[0] = 1;
+    // for (int i = 1; i <= n; i++)
+    //     fac[i] = (fac[i - 1] * i) % m;
+
+    // Maths for DSA/CP by Utkarsh Gupta
+    // vl invfac(n+1,0);
+    // invfac[n] = mod_pow(fac[n], m-2,m);
+    // for(int i=n-1;i>=0;i--){
+    //     invfac[i] = (invfac[i+1] * (i+1)) % m;
+    // }
+
+    // return (fac[n] * invfac[r] % m * invfac[n - r] % m) % m;
+    return (fac[n] * modInverse(fac[r], m) % m * modInverse(fac[n - r], m) % m) % m;
+}
+
+void Umang() {
+    ll n,k;
+    cin >> n >> k;
+    vl a(n);
+    input(a, n);
+		factorial(n);
+
+		ll o=0, z=0;
+		f(i,0,n){
+			if(a[i]==1) o++;
+			else z++;
+		}
+
+		ll req=k/2+1, ans=0;
+		for(ll i=req;i<=k;i++){
+			ll temp = mod_mul(nCr(o, i), nCr(z, k-i));
+			ans = mod_add(ans, temp);
+		}
+		cout << ans << endl;
+}
+
+
+
+
+
+// MAIN FUNCTION //
+int main(){
+
+
+    ll TestCase;    cin >> TestCase;    f(i,0,TestCase)   pulkit();
+    // Umang();
+}

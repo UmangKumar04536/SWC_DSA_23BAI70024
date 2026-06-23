@@ -1,0 +1,133 @@
+int rev(int A){
+
+    int ans=0;
+
+    while(A){
+
+        int lb = (A&1);
+
+        ans|=lb;
+
+        
+
+        ans<<=1;
+
+        A>>=1;
+
+    }
+
+    //ans unnecessary shift by one for the last step
+
+    ans>>=1;
+
+    return ans;
+
+}
+
+
+int Solution::solve(int A) {
+
+    // e.g. 29 palindrome (11100111) length=8, offset=6
+
+    int len = 1;
+
+    int count = 1;
+
+
+    while(count < A){
+
+        len++;
+
+        // For length len, there exists 2^((len-1)/2) binary palindromes 
+
+        count += 1 << (len-1)/2;    
+
+    }   
+
+    //len-palindromes                        
+
+    // 1-1
+
+    // 2-1
+
+    // 3-2
+
+    // 4-2
+
+    // 5-4
+
+    // 6-4
+
+    // 7-8
+
+    // 8-8
+
+    //count=30
+
+    
+
+
+    // jump to last group
+
+    count -= (1 << (len-1)/2); 
+
+    //count=22
+
+    
+
+    //Now offset is how much should we add to the first member of that group to get result
+
+    //position_of_current_number - till_last_group_elements
+
+    //offset=6
+
+    int offset = A-count-1; 
+
+
+    // for e.g. 29 (11100111) whose length is 8
+
+    // we created  (10000000)
+
+    int ans = 1 << (len-1); 
+
+    
+
+    // Now we need to add offset after half length because half length is the mirror
+
+    //offset=6 (110) add into ans (10000000)
+
+    //ans = (1110 0000)
+
+    ans |= offset << (len/2); 
+
+
+
+    //to find mirror just shift your ans right side by half length
+
+    //ans =    (1110 0000)
+
+    //mirror = (     1110)
+
+    int mirror = ans >> (len)/2;
+
+    
+
+    //reverse it to make mirror
+
+    //1110
+
+    //0111
+
+    mirror = rev(mirror);
+
+    
+
+    //add into ans
+
+    ans|=mirror;
+
+    //ans =    (1110 0111)
+
+    return ans;
+
+}

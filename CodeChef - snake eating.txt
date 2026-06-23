@@ -1,0 +1,59 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int T;
+    cin >> T;
+
+    while (T--) {
+        int n, q;
+        cin >> n >> q;
+
+        vector<long long> a(n);
+
+        for (int i = 0; i < n; i++) {
+            cin >> a[i];
+        }
+
+        sort(a.begin(), a.end());
+
+        vector<long long> pref(n + 1, 0);
+
+        for (int i = 0; i < n; i++) {
+            pref[i + 1] = pref[i] + a[i];
+        }
+
+        while (q--) {
+            long long K;
+            cin >> K;
+
+            int pos = lower_bound(a.begin(), a.end(), K) - a.begin();
+
+            int already = n - pos;
+
+            int lo = 0, hi = pos;
+            int extra = 0;
+
+            while (lo <= hi) {
+                int mid = (lo + hi) / 2;
+
+                int cnt = pos - mid;
+
+                long long sum = pref[pos] - pref[mid];
+
+                long long need = 1LL * cnt * K - sum;
+
+                if (need <= mid) {
+                    extra = cnt;
+                    lo = mid + 1;
+                } else {
+                    hi = mid - 1;
+                }
+            }
+
+            cout << already + extra << "\n";
+        }
+    }
+
+    return 0;
+}

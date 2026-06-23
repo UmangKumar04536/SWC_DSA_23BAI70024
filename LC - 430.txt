@@ -1,0 +1,46 @@
+/*
+// Definition for a Node.
+class Node {
+public:
+    int val;
+    Node* prev;
+    Node* next;
+    Node* child;
+};
+*/
+
+class Solution {
+public:
+    Node* flatten(Node* head) {
+        if (!head) return head;
+
+        stack<Node*> st;
+        st.push(head);
+
+        Node* prev = nullptr;
+
+        while (!st.empty()) {
+            Node* cur = st.top();
+            st.pop();
+
+            if (prev) {
+                prev->next = cur;
+                cur->prev = prev;
+            }
+
+            if (cur->next) {
+                st.push(cur->next);
+            }
+
+            if (cur->child) {
+                st.push(cur->child);
+                cur->child = nullptr;
+            }
+
+            prev = cur;
+        }
+
+        head->prev = nullptr;
+        return head;
+    }
+};
